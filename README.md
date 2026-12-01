@@ -8,7 +8,8 @@ En ligne : https://centre-alwifak.netlify.app
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Toute la page (textes, sections, liens WhatsApp) |
+| `index.html` | La page en français (textes, sections, liens WhatsApp) |
+| `ar.html` | La même page en darija, lue de droite à gauche |
 | `style.css` | Mise en forme. Les couleurs sont regroupées en haut, dans `:root` |
 | `images/` | Logo (provisoire, recadré depuis le flyer) et icône d'onglet |
 | `netlify.toml` | Réglages Netlify (aucune compilation, cache des images) |
@@ -16,6 +17,8 @@ En ligne : https://centre-alwifak.netlify.app
 Site 100 % statique : pas de base de données, pas de dépendance, rien à installer.
 
 ## Modifier le site
+
+**Le site existe en deux langues.** Toute modification faite dans `index.html` doit aussi être faite dans `ar.html`, au même endroit (les repères sont identiques). Le bouton jaune en haut de page permet de passer d'une langue à l'autre.
 
 Les zones à modifier souvent sont repérées dans `index.html` par des commentaires :
 
