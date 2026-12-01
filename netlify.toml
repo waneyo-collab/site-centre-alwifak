@@ -1,0 +1,8 @@
+# Site statique : pas de compilation, Netlify publie le dossier tel quel.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

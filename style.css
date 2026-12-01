@@ -1,0 +1,182 @@
+/* =========================================================
+   Centre Alwifak – feuille de style
+   Pour changer une couleur, modifiez seulement les lignes
+   ci-dessous (couleurs reprises du flyer).
+   ========================================================= */
+:root {
+  --bordeaux: #a3173d;
+  --bordeaux-fonce: #7d0f2e;
+  --vert: #4fa128;
+  --vert-clair: #eaf6df;
+  --ciel: #e3f3fd;
+  --bleu: #1f5fae;
+  --jaune: #f8c630;
+  --jaune-clair: #fff6d6;
+  --whatsapp: #1fa855;
+  --texte: #2b2b33;
+  --texte-doux: #5b5d6b;
+  --fond: #ffffff;
+  --rayon: 22px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--bleu); }
+h1, h2, h3 { font-family: "Baloo 2", "Nunito", sans-serif; line-height: 1.15; margin: 0 0 .4em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--bordeaux); }
+h3 { font-size: 1.3rem; }
+
+.container { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.center { text-align: center; margin-top: 2rem; }
+.small { font-size: .85rem; opacity: .8; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: .85em 1.4em; border-radius: 999px;
+  font-weight: 700; text-decoration: none; text-align: center;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.btn--wa { background: var(--whatsapp); color: #fff; }
+.btn--ghost { background: #fff; color: var(--bordeaux); border: 2px solid var(--bordeaux); }
+.btn--small { padding: .5em 1.1em; font-size: .95rem; }
+.btn--big { font-size: 1.15rem; padding: 1em 1.8em; }
+
+/* ---------- En-tête ---------- */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
+  border-bottom: 3px solid var(--vert);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--texte); }
+.brand img { width: 74px; }
+.brand strong { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.45rem; color: var(--bordeaux); line-height: 1; }
+.brand em { font-style: normal; color: var(--vert); }
+.brand small { display: block; font-size: .8rem; color: var(--texte-doux); font-weight: 700; }
+.nav { display: flex; gap: 1.2rem; }
+.nav a { text-decoration: none; color: var(--texte); font-weight: 700; }
+.nav a:hover { color: var(--bordeaux); }
+
+/* ---------- Accueil ---------- */
+.hero { background: linear-gradient(180deg, var(--ciel), #fff); padding: 3.5rem 0 4rem; overflow: hidden; }
+.hero__inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); color: var(--bordeaux); }
+.hero h1 span { color: var(--vert); }
+.lead { font-size: 1.15rem; color: var(--texte-doux); max-width: 34em; }
+.tag {
+  display: inline-block; background: var(--jaune); color: var(--texte);
+  font-weight: 800; padding: .3em .9em; border-radius: 999px; margin: 0 0 1rem;
+}
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.6rem 0 1.2rem; }
+.slogan { font-family: "Baloo 2", sans-serif; font-size: 1.35rem; color: var(--bordeaux); font-style: italic; }
+.hero__visual { position: relative; }
+.hero__visual img { filter: drop-shadow(0 18px 30px rgba(31,95,174,.18)); }
+.bubble {
+  position: absolute; background: #fff; border-radius: 999px; padding: .4em .9em;
+  font-family: "Baloo 2", sans-serif; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,.1);
+  animation: flotte 4s ease-in-out infinite;
+}
+.bubble--1 { top: -6%; left: 4%; color: var(--bordeaux); }
+.bubble--2 { bottom: 2%; right: -2%; color: var(--bleu); animation-delay: 1s; }
+.bubble--3 { top: 30%; right: -4%; font-size: 1.5rem; animation-delay: 2s; }
+@keyframes flotte { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Sections ---------- */
+.section { padding: 4.5rem 0; }
+.section--tint { background: var(--vert-clair); }
+.section--sun { background: var(--jaune-clair); }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--vert); margin: 0 0 .3rem; font-size: .9rem; }
+.intro { font-size: 1.1rem; color: var(--texte-doux); max-width: 44em; margin-bottom: 2rem; }
+
+.grid { display: grid; gap: 1.2rem; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: #fff; border-radius: var(--rayon); padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06); border-top: 6px solid var(--vert);
+}
+.card p { margin: 0; color: var(--texte-doux); }
+.card__icon { font-size: 2.2rem; margin-bottom: .4rem; }
+.card--green { border-top-color: var(--vert); }
+.card--sky { border-top-color: var(--bleu); }
+.card--yellow { border-top-color: var(--jaune); }
+.card--red { border-top-color: var(--bordeaux); }
+.card--big { padding: 2rem; }
+.card--big h3 { font-size: 1.7rem; color: var(--bordeaux); }
+.age {
+  display: inline-block; background: var(--ciel); color: var(--bleu);
+  font-weight: 800; border-radius: 999px; padding: .25em .9em; margin-bottom: .8rem;
+}
+.section--sun .card { text-align: center; border-top-color: var(--jaune); }
+.section--sun .card h3 { margin: 0; }
+
+.partner {
+  margin-top: 2.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  background: var(--bordeaux); color: #fff; border-radius: var(--rayon); padding: 1.8rem 2rem;
+}
+.partner h3 { color: var(--jaune); }
+.partner p { margin: 0; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.contact__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.contact__list li { display: flex; gap: .9rem; align-items: flex-start; }
+.dot { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; }
+.dot--red { background: #fbe3ea; } .dot--green { background: var(--vert-clair); }
+.dot--sky { background: var(--ciel); } .dot--yellow { background: var(--jaune-clair); }
+.contact__cta {
+  background: var(--ciel); border-radius: var(--rayon); padding: 2rem;
+  display: flex; flex-direction: column; gap: .8rem; align-items: flex-start;
+}
+.contact__cta h3 { color: var(--bordeaux); font-size: 1.5rem; }
+.contact__cta p { margin: 0 0 .5rem; }
+
+/* ---------- Pied de page ---------- */
+.footer { background: var(--bordeaux-fonce); color: #fff; text-align: center; padding: 2rem 0 5.5rem; }
+.footer p { margin: .2rem 0; }
+
+/* ---------- Bouton WhatsApp flottant ---------- */
+.wa-float {
+  position: fixed; right: 16px; bottom: 16px; z-index: 20;
+  width: 58px; height: 58px; border-radius: 50%; background: var(--whatsapp);
+  display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+/* ---------- Téléphone et tablette ---------- */
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .hero { padding: 2rem 0 3rem; }
+  .hero__inner, .contact, .grid--2, .grid--3 { grid-template-columns: 1fr; }
+  .hero__visual { order: -1; max-width: 300px; margin: 0 auto; }
+  .actions .btn { width: 100%; }
+  .partner { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+  .section { padding: 3.2rem 0; }
+  .brand img { width: 58px; }
+  .brand strong { font-size: 1.25rem; }
+}
+@media (max-width: 380px) {
+  .header .btn--small { display: none; }
+}
+
+/* Encadrés horaires et tarifs */
+.infobox { background: #fff; border-radius: 16px; padding: 1rem 1.2rem; width: 100%; }
+.infobox h3 { font-size: 1.15rem; color: var(--vert); margin-bottom: .2rem; }
+.infobox p { margin: 0; }
